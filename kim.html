@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kim secondary school</title>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #cce0ec;
+    }
+    /* Centered container for login/register/welcome */
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: white;
+        text-align: center;
+        width: 350px;
+        position: absolute;
+        transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    h2 {
+        margin-top: 0;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 20px;
+        border: none;
+        background-color: #e4ebf0;
+        outline: none;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        background-color: #2196f3;
+        color: white;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    button:hover {
+        background-color: #1976d2;
+    }
+    .link {
+        margin-top: 10px;
+        display: block;
+        font-size: 14px;
+        color: #2196f3;
+        cursor: pointer;
+    }
+    /* Sideway animation states */
+    .slide-in {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    .slide-out-left {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    .slide-out-right {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    .hidden {
+        display: none;
+    }
+    /* Dashboard */
+    .dashboard {
+        display: flex;
+        height: 100vh;
+    }
+    .sidebar {
+        width: 250px;
+        background-color: #6fa9d6;
+        padding: 20px;
+        color: white;
+    }
+    .sidebar h2 {
+        margin-top: 0;
+    }
+    .sidebar button {
+        background: none;
+        border: none;
+        color: white;
+        text-align: left;
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .sidebar button:hover {
+        background-color: rgba(255,255,255,0.2);
+    }
+    .content {
+        flex: 1;
+        padding: 20px;
+        background: rgb(188, 203, 212);
+        overflow-y: auto;
+    }
+    .picture {
+        background: #1e1e2d;
+        color: white;
+        padding: 15px;
+        margin: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: inline-block;
+        width: 900px;
+        text-align: center;
+    }
+    .picture img {
+        width: 100%;
+        border-radius: 8px;
+    }
+    form {
+        background: white;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        max-width: 700px;
+    }
+    form label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+    }
+    form input, form select {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    form button {
+        background: #1e1e2d;
+        width: 100%;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    form button:hover {
+        background: #33334d;
+    }
+    .stat-box {
+        display: inline-block;
+        background-color: #cbd6e0;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<div class="container" id="welcome-screen">
+    <div class="card slide-in" id="welcome-card">
+        <img src="discuss.jpeg" width="80">
+        <h2>Welcome to our kim secondary school</h2>
+        <p>Our school have got tarented teachers and skilled one who are well trained in different university so as to give children good care and attenition .<br> but also our school have got good environment which support your child for good education.</p>
+        <button onclick="transitionScreen('welcome-card', 'login-card', 'right')">Sign In</button>
+        <button onclick="transitionScreen('welcome-card', 'register-card', 'left')">Register</button>
+    </div>
+</div>
+
+<!-- Login Screen -->
+<div class="container hidden" id="login-screen">
+    <div class="card" id="login-card">
+        <h2>Sign In</h2>
+        <input type="email" name="email" placeholder="Enter Email" id="login-email" required>
+        <input type="password" name="password" placeholder="Enter Password" id="login-password" required>
+        <button onclick="login()">Login</button>
+        <span class="link" onclick="transitionScreen('login-card', 'register-card', 'left')">Don't have an account? Register</span>
+    </div>
+</div>
+
+<!-- Register Screen -->
+<div class="container hidden" id="register-screen">
+    <div class="card" id="register-card">
+        <h2>Sign Up</h2>
+        <input type="text" placeholder="Enter Full Name">
+        <input type="email" placeholder="Enter Email">
+        <input type="date" placeholder="Enter Date of Birth">
+        <input type="tel" placeholder="Enter Phone Number">
+        <input type="password" placeholder="Enter Password">
+        <input type="password" placeholder="Confirm Password">
+        <button onclick="transitionScreen('register-card', 'login-card', 'right')">Register</button>
+        <span class="link" onclick="transitionScreen('register-card', 'login-card', 'right')">Already have account? Sign In</span>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard-screen" class="hidden">
+    <div class="dashboard">
+        <div class="sidebar">
+            <h2>Kim sec. school</h2>
+            <button onclick="showDashboardContent('dashboard')">Dashboard</button>
+            <button onclick="showDashboardContent('users')">Users</button>
+            <button onclick="showDashboardContent('courses')">couses</button>
+            <button onclick="showDashboardContent('academic')">Academic Records</button>
+            <button onclick="showDashboardContent('payments')">Payments</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+        <div class="content" id="dashboard-content">
+            <h2>Welcome to Kim secondary school</h2>
+            <div class="stat-box">Users: 10</div>
+            <div class="stat-box">Courses: 4</div>
+            <div class="stat-box">Departments: 4</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function transitionScreen(currentId, targetId, direction) {
+    let currentCard = document.getElementById(currentId);
+    let targetCard = document.getElementById(targetId);
+    
+    // Find the container for target card
+    let targetScreen = targetCard.parentElement;
+    let currentScreen = currentCard.parentElement;
+    
+    // Show target screen
+    targetScreen.classList.remove('hidden');
+    
+    // Slide out current card
+    if(direction === 'left'){
+        currentCard.classList.add('slide-out-left');
+    } else {
+        currentCard.classList.add('slide-out-right');
+    }
+    
+    setTimeout(() => {
+        // Hide current screen
+        currentScreen.classList.add('hidden');
+        currentCard.classList.remove('slide-out-left', 'slide-out-right');
+        
+        // Slide in target card
+        targetCard.classList.add('slide-in');
+        
+        setTimeout(() => {
+            targetCard.classList.remove('slide-in');
+        }, 600);
+    }, 600);
+}
+
+function login(){
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("dashboard-screen").classList.remove("hidden");
+}
+
+function logout(){
+    document.getElementById("dashboard-screen").classList.add("hidden");
+    document.getElementById("welcome-screen").classList.remove("hidden");
+}
+
+function showDashboardContent(section){
+    const content = document.getElementById("dashboard-content");
+    if(section === "dashboard"){
+        content.innerHTML = `
+            <h2>Welcome to kim secondary school</h2>
+            <div class="stat-box">Users: 10</div>
+            <div class="stat-box">Courses: 4</div>
+            <div class="stat-box">Departments: 4</di>
+          
+        `;
+    } else if(section === "users"){
+        content.innerHTML = `
+            <h2>Users List</h2>
+            <table border="1" cellpadding="10" width="100%" height="150vh">
+                <tr> <th>No</th> <th>Full Name</th> <th>DOB</th>        <th>Course</th>           <th>Status</th>   </tr>
+                <tr> <td>1</td>  <td>Adam</td>      <td>2000-08-01</td> <td>Computer Science</td> <td>Selected</td> </tr>
+            </table>
+
+            <table border="2" cellpadding="10" width="100%" height="150vh">
+                <tr> <th>No</th>  <th>Full Name</th>      <th>DOB</th>            <th>Course</th>                    <th>Status</th></tr>
+                <tr><td>1</td>    <td>Joyce</td>          <td>2005-05-05</td>     <td>Computer Enginering</td>       <td>Selected</td></tr>
+            </table>
+
+             <table border="3" cellpadding="10" width="100%" height="150vh">
+                <tr>  <th>No</th>   <th>Full Name</th>  <th>DOB</th>          <th>Course</th>                <th>Status</th></tr>
+                <tr>  <td>1</td>    <td>Marry</td>      <td>2002-03-27</td>   <td>Laboratory Equipment</td>  <td>Selected</td></tr>
+            </table>
+
+             <table border="4" cellpadding="10" width="100%" height="150vh">
+                <tr><th>No</th><th>Full Name</th><th>DOB</th><th>Course</th><th>Status</th></tr>
+                <tr><td>1</td><td>joseph</td><td>2005-01-01</td><td>Biomedical Enginering</td><td>Selected</td></tr>
+            </table>
+        `;
+    }else if(section === "courses"){
+        content.innerHTML = `
+            <h2>Courses</h2>
+            <div class="picture">
+                <img src="images.jpeg"  alt="Computer Science">
+                <h3>Computer Science</h3>
+            </div>
+
+            <div class="picture">
+                <img src="images (1).jpeg"  alt="Biomedical Engineering">
+                <h3>Biomedical Engineering</h3>
+            </div>
+
+            <div class="picture">
+                <img src="images (3).jpeg" alt="laboratory equipment">
+                <h3>laboratory Equipment</h3>
+            </div>
+              <div class="picture">
+                <img src="images (2).jpeg"  alt="Computer Engineering">
+                <h3>computer Engineering</h3>
+            </div>
+        </div>
+              `;
+    } else if(section === "academic"){
+        content.innerHTML = `
+            <h2>Academic Records</h2>
+            <form>
+                <label>Student Name</label>
+                <input type="text" placeholder="Enter student name">
+                <label>Reg Number</label>
+                <input type="text" placeholder="Enter registration number">
+                <label>Subject</label>
+                <select>
+                    <option>Computer Science</option>
+                    <option>biomedical Enginering</option>
+                    <option>laboratory Equipment</option>
+                    <option>computer Enginering</option>
+                </select> 
+                  
+                <br>
+                <label>Grade</label>
+                <select>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                </select> 
+                
+                <button type="submit">Save</button>
+            </form>
+        `;
+    } else if(section === "payments"){
+        content.innerHTML = `
+            <h2>Payments</h2>
+            <form>
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter full name">
+                <label>Course</label>
+                <input type="text" placeholder="Enter course">
+                <label>Academic Year</label>
+                <input type="text" placeholder="Enter academic year">
+                <label>Payment Status</label>
+                <select>
+                    <option>Paid</option>
+                    <option>Pending</option>
+                </select>
+                <button type="submit">Save</button>
+            </form>
+        `;
+    }
+}
+</script>
+</body>
+</html>
